@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Usuń aktywność | LepszyUSOS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body p-4">
+                <h1 class="h5 text-danger mb-3">Potwierdź usunięcie aktywności</h1>
+                <p>
+                    Czy na pewno chcesz usunąć aktywność <strong>{{ aktywnosc.nazwa }}</strong>
+                    ({{ aktywnosc.get_rodzaj_display }}, {{ aktywnosc.data|date:'d.m.Y' }}) z kursu
+                    <strong>{{ kurs.kod }}</strong>? Wszystkie wystawione do niej oceny zostaną trwale usunięte.
+                </p>
+                <form method="post" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Tak, usuń aktywność</button>
+                    <a href="{% url 'szczegoly_kursu' kurs.pk %}" class="btn btn-outline-secondary">Anuluj</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
